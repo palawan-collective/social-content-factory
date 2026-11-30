@@ -2,12 +2,15 @@
 
 Branded social media graphics, generated from templates. Bring your own API key.
 
+Try the [free browser demo](https://studio.palawancollective.com/tools/social-content-factory/demo) without an account.
+
 ## Quick Start
 
 ### Docker (recommended)
 
 ```bash
-docker run -p 3000:3000 -e API_KEY=your-secret-key social-content-factory
+docker build -t social-content-factory .
+docker run --rm -p 3000:3000 -e API_KEY=your-secret-key social-content-factory
 ```
 
 ### Node.js
