@@ -14,7 +14,7 @@ const API_KEY = process.env.API_KEY;
 // Simple auth middleware
 function auth(req, res, next) {
   if (!API_KEY) return next(); // dev mode
-  const key = req.headers['x-api-key'] || req.query.key;
+  const key = req.headers['x-api-key'];
   if (key !== API_KEY) return res.status(401).json({ error: 'Invalid API key' });
   next();
 }
@@ -42,8 +42,17 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'social-content-factory', version: '1.0.0' });
 });
 
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, '..', 'landing', 'index.html')));
+app.get('/demo', (req, res) => res.sendFile(path.join(__dirname, '..', 'landing', 'demo.html')));
+app.get('/demo.png', (req, res) => {
+  req.body = { data: { title: 'Made in Palawan', subtitle: 'Social Content Factory' } };
+  return render(req, res);
+});
+
 // Render endpoint: POST /render
-app.post('/render', auth, async (req, res) => {
+app.post('/render', auth, render);
+
+async function render(req, res) {
   try {
     const {
       width = 1080,
@@ -57,6 +66,12 @@ app.post('/render', auth, async (req, res) => {
       subtitle = '',
       brand = { primary: '#6366f1', bg: '#ffffff', text: '#111827' }
     } = data;
+
+    if (![width, height].every(size => Number.isInteger(size) && size >= 1 && size <= 2048) ||
+        !['png', 'svg'].includes(format) || typeof title !== 'string' ||
+        typeof subtitle !== 'string' || title.length > 200 || subtitle.length > 300) {
+      return res.status(400).json({ error: 'Use PNG or SVG, dimensions up to 2048 pixels, and short text.' });
+    }
 
     const element = {
       type: 'div',
@@ -123,7 +138,7 @@ app.post('/render', auth, async (req, res) => {
     console.error('Render error:', err);
     res.status(500).json({ error: err.message });
   }
-});
+}
 
 app.get('/templates', auth, (req, res) => {
   res.json({

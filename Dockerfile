@@ -8,6 +8,7 @@ RUN npm install --production
 
 # Copy application code
 COPY src/ ./src/
+COPY landing/ ./landing/
 
 # Create non-root user
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
