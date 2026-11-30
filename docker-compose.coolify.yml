@@ -1,0 +1,16 @@
+# Coolify: Git source, Compose build pack, base /, location /docker-compose.coolify.yml.
+# Route the demo URL /demo to the social-content-factory service on port 3000.
+services:
+  social-content-factory:
+    build: .
+    expose:
+      - "3000"
+    environment:
+      PORT: "3000"
+      API_KEY: ${API_KEY:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
