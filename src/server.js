@@ -19,12 +19,22 @@ function auth(req, res, next) {
   next();
 }
 
-// Load a font (Inter Regular bundled as base64 or from file)
+// Load Inter font from @fontsource or bundled file
 let fontData;
-try {
-  fontData = fs.readFileSync(path.join(__dirname, '..', 'assets', 'Inter-Regular.woff'));
-} catch {
-  console.warn('No local font found. Rendering may fail.');
+const fontPaths = [
+  path.join(__dirname, '..', 'assets', 'Inter-Regular.woff'),
+  path.join(__dirname, '..', 'node_modules', '@fontsource', 'inter', 'files', 'inter-latin-400-normal.woff'),
+];
+for (const fp of fontPaths) {
+  try {
+    fontData = fs.readFileSync(fp);
+    break;
+  } catch {
+    // try next
+  }
+}
+if (!fontData) {
+  console.warn('No font found. Rendering may fail.');
 }
 
 // Health check
@@ -33,7 +43,6 @@ app.get('/health', (req, res) => {
 });
 
 // Render endpoint: POST /render
-// Body: { template: "social-post", data: { title, subtitle, brand: { primary, bg, text } }, width, height, format }
 app.post('/render', auth, async (req, res) => {
   try {
     const {
@@ -49,7 +58,6 @@ app.post('/render', auth, async (req, res) => {
       brand = { primary: '#6366f1', bg: '#ffffff', text: '#111827' }
     } = data;
 
-    // Build the JSX-like element tree for satori
     const element = {
       type: 'div',
       props: {
@@ -106,7 +114,6 @@ app.post('/render', auth, async (req, res) => {
       return;
     }
 
-    // Rasterize to PNG
     const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: width } });
     const pngData = resvg.render();
     const pngBuffer = pngData.asPng();
@@ -118,7 +125,6 @@ app.post('/render', auth, async (req, res) => {
   }
 });
 
-// Template list
 app.get('/templates', auth, (req, res) => {
   res.json({
     templates: [
