@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Content Factory - Branded Graphics in Seconds</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a2e; background: #fafafa; }
+    .hero { text-align: center; padding: 80px 20px 60px; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; }
+    .hero h1 { font-size: 3rem; margin-bottom: 16px; }
+    .hero p { font-size: 1.25rem; opacity: 0.9; max-width: 600px; margin: 0 auto 32px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 24px; }
+    .cta { display: inline-block; background: white; color: #6366f1; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .features { max-width: 900px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .feature { background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .feature h3 { margin-bottom: 8px; color: #6366f1; }
+    .pricing { text-align: center; padding: 60px 20px; background: white; }
+    .price { font-size: 3rem; font-weight: 700; color: #6366f1; }
+    .price span { font-size: 1rem; color: #666; }
+    .pricing p { color: #666; margin: 16px 0 32px; }
+    .deploy { max-width: 700px; margin: 60px auto; padding: 0 20px; text-align: center; }
+    .deploy code { background: #f0f0f0; padding: 16px; border-radius: 8px; display: block; margin: 16px 0; font-family: monospace; font-size: 0.9rem; word-break: break-all; }
+    .footer { text-align: center; padding: 40px 20px; color: #999; font-size: 0.85rem; }
+    .free-badge { display: inline-block; background: #10b981; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="badge">Bring your own API key</div>
+    <h1>Social Content Factory</h1>
+    <p>Branded social media graphics in seconds. Templates + your brand = ready-to-post images. No designer needed.</p>
+    <a href="#get-started" class="cta">Get Started Free</a>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h3>Template Library</h3>
+      <p>Pre-built layouts for Instagram, Facebook, LinkedIn, and X. Square, story, and banner formats.</p>
+    </div>
+    <div class="feature">
+      <h3>Brand Kit</h3>
+      <p>Set your colors, fonts, and logo once. Every graphic matches your brand automatically.</p>
+    </div>
+    <div class="feature">
+      <h3>API-First</h3>
+      <p>Simple REST API. POST your content, get a PNG back. Integrate with any workflow or automation.</p>
+    </div>
+    <div class="feature">
+      <h3>Self-Hosted</h3>
+      <p>Runs on your own server. Your data stays yours. One Docker container, under 200MB.</p>
+    </div>
+  </div>
+
+  <div class="pricing" id="get-started">
+    <h2>Free to Start <span class="free-badge">No payment needed</span></h2>
+    <div class="price">$0<span>/month</span></div>
+    <p>Unlimited renders during beta. One API key. Deploy anywhere. No Stripe required.</p>
+    <a href="#deploy" class="cta">Deploy Now</a>
+  </div>
+
+  <div class="deploy" id="deploy">
+    <h2>Deploy in 30 Seconds</h2>
+    <p>One Docker command. That's it.</p>
+    <code>docker run -p 3000:3000 -e API_KEY=your-key social-content-factory</code>
+    <p style="margin-top: 16px; color: #666;">Or use the one-click Coolify deploy button on your dashboard.</p>
+  </div>
+
+  <div class="footer">
+    <p>Social Content Factory - Powered by open source. Built by Palawan Collective.</p>
+    <p style="margin-top: 8px;">Uses Satori (MPL-2.0) as a dependency. All other deps MIT/Apache-2.0.</p>
+  </div>
+</body>
+</html>
